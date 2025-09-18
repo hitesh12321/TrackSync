@@ -31,11 +31,9 @@ const Index = () => {
           <Card className="p-8 shadow-card transition-smooth hover:shadow-glow">
             <Smartphone className="w-16 h-16 mx-auto mb-4 text-accent" />
             <h3 className="text-xl font-semibold mb-3">Student App</h3>
-            <p className="text-muted-foreground mb-6">
-              Enter codes, take selfies, and mark attendance from mobile
-            </p>
+            <p className="text-muted-foreground mb-6">Enter codes, take selfies, and mark attendance from student mobile</p>
             <Link to="/student">
-              <Button className="w-full gradient-primary">
+              <Button variant="outline" className="w-full">
                 Open Student View
               </Button>
             </Link>
