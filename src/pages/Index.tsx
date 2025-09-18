@@ -35,7 +35,7 @@ const Index = () => {
               Enter codes, take selfies, and mark attendance from mobile
             </p>
             <Link to="/student">
-              <Button variant="outline" className="w-full">
+              <Button className="w-full gradient-primary">
                 Open Student View
               </Button>
             </Link>
