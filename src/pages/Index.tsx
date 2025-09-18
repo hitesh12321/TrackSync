@@ -33,7 +33,7 @@ const Index = () => {
             <h3 className="text-xl font-semibold mb-3">Student App</h3>
             <p className="text-muted-foreground mb-6">Enter codes, take selfies, and mark attendance from student mobile</p>
             <Link to="/student">
-              <Button variant="outline" className="w-full">
+              <Button className="w-full gradient-primary">
                 Open Student View
               </Button>
             </Link>
