@@ -29,7 +29,7 @@ const TeacherDashboard = () => {
   const [currentSession, setCurrentSession] = useState<Session | null>(null);
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [qrRotation, setQrRotation] = useState(0);
-  const [timeLeft, setTimeLeft] = useState(20);
+  const [timeLeft, setTimeLeft] = useState(180);
   const [selectedSubmission, setSelectedSubmission] = useState<Submission | null>(null);
 
   // QR rotation timer
@@ -39,8 +39,17 @@ const TeacherDashboard = () => {
     const interval = setInterval(() => {
       setTimeLeft(prev => {
         if (prev <= 1) {
-          setQrRotation(r => (r + 90) % 360);
-          return 20;
+          // Generate new QR code instead of rotating
+          const newSession = createSession({
+            branch: currentSession.branch,
+            course: currentSession.course,
+            className: currentSession.className,
+            section: currentSession.section,
+            batch: currentSession.batch,
+            coverageRadius: currentSession.coverageRadius
+          });
+          setCurrentSession(prev => prev ? { ...prev, code: newSession.code, qrData: newSession.qrData } : null);
+          return 180;
         }
         return prev - 1;
       });
@@ -104,7 +113,7 @@ const TeacherDashboard = () => {
     setCurrentSession(session);
     setSubmissions([]);
     setQrRotation(0);
-    setTimeLeft(20);
+    setTimeLeft(180);
     
     toast({
       title: "Session Started",
@@ -232,10 +241,7 @@ const TeacherDashboard = () => {
                 </div>
                 
                 <div className="text-center mb-6">
-                  <div 
-                    className="mx-auto mb-4 transition-smooth"
-                    style={{ transform: `rotate(${qrRotation}deg)` }}
-                  >
+                  <div className="mx-auto mb-4">
                     <QRCodeSVG 
                       value={currentSession.qrData}
                       size={160}
@@ -248,7 +254,7 @@ const TeacherDashboard = () => {
                   </div>
                   <div className="text-sm text-muted-foreground flex items-center justify-center gap-1">
                     <RefreshCw className="w-3 h-3" />
-                    Rotates in {timeLeft}s
+                    Changes in {Math.floor(timeLeft / 60)}m {timeLeft % 60}s
                   </div>
                 </div>
 
